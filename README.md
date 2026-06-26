@@ -17,6 +17,10 @@ https://github.com/Kanish8701/zealphpcli
 
 ## Installation
 
+### 0. Install the zealphp:
+
+curl -fsSL https://php.zeal.ninja/install.sh | sudo bash
+
 ### 1. Clone the repository
 
 git clone https://github.com/Kanish8701/zealphpcli.git
