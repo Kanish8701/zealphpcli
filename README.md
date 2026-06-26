@@ -20,7 +20,6 @@ https://github.com/Kanish8701/zealphpcli
 ### 1. Clone the repository
 
 git clone https://github.com/Kanish8701/zealphpcli.git
-cd <your-repository>
 
 ### 2. Install dependencies
 
