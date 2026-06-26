@@ -1,0 +1,30 @@
+{
+    "name": "zealphp/cli",
+    "description": "Official CLI tool for ZealPHP framework",
+    "type": "project",
+    "license": "MIT",
+    "keywords": ["zealphp", "cli", "php", "framework"],
+    "authors": [
+        {
+            "name": "ZealPHP",
+            "email": "hello@zealphp.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "symfony/console": "^7.0",
+        "symfony/process": "^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "ZealPHP\\CLI\\": "src/"
+        }
+    },
+    "bin": ["bin/zealphp"],
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

@@ -1,0 +1,2 @@
+# Composer dependencies — library convention. Users run `composer install`
+vendor

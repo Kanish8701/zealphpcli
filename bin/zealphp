@@ -1,0 +1,45 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ |----------------------------------------------------------------------
+ | ZealPHP CLI Entry Point
+ |----------------------------------------------------------------------
+ |
+ | This file is the binary that gets executed when a user runs `zealphp`.
+ | It locates the autoloader (supporting both global and local installs),
+ | then hands control to the Application class.
+ |
+ */
+
+// Support both: installed globally via `composer global require`
+// and: installed locally inside a project's vendor/bin/
+$autoloadLocations = [
+    __DIR__ . '/../vendor/autoload.php',           // local / development
+    __DIR__ . '/../../../autoload.php',             // global composer install
+];
+
+$autoloaderFound = false;
+
+foreach ($autoloadLocations as $autoload) {
+    if (file_exists($autoload)) {
+        require_once $autoload;
+        $autoloaderFound = true;
+        break;
+    }
+}
+
+if (!$autoloaderFound) {
+    fwrite(STDERR, PHP_EOL);
+    fwrite(STDERR, "  [ERROR] Composer autoloader not found." . PHP_EOL);
+    fwrite(STDERR, "  Run `composer install` inside the zealphp-cli directory." . PHP_EOL);
+    fwrite(STDERR, PHP_EOL);
+    exit(1);
+}
+
+use ZealPHP\CLI\Core\Application;
+
+$app = new Application();
+exit($app->run());
